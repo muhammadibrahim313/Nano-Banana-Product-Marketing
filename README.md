@@ -1,7 +1,17 @@
 # 🎨 Nano Banana Studio - AI Marketing Asset Creator
 
 ![](https://raw.githubusercontent.com/muhammadibrahim313/Nano-Banana-Product-Marketing/refs/heads/main/sample_images/Capture.PNG)
-Transform your product images into stunning marketing assets using Google's Gemini Nano Banana model.
+Turn one product photo into a set of marketing images (Instagram post and story, website banner, ad creative, testimonial graphic), then edit them by chatting. Built for the Nano Banana Hackathon on Google's Gemini 2.5 Flash Image model.
+
+[Watch the demo video](https://youtu.be/QxpwjWxxkwg)
+
+## Try it in two minutes
+
+1. Follow the setup below and run `streamlit run app.py`.
+2. On the home screen, under **Quick Start with Sample Products**, pick **Premium Serum** (the serum bottle in `sample_images/`).
+3. In the sidebar, type a brand name, for example "Lumina", and leave the other brand settings as they are.
+4. Keep **Instagram Post** and **Website Banner** ticked (untick the rest for a quicker first run), choose the **Luxury** style and click **Generate All**.
+5. Save one result to the gallery, then type "Place it on a marble surface with soft morning light" in the chat to edit it.
 
 ## ✨ Features
 
@@ -32,6 +42,8 @@ Transform your product images into stunning marketing assets using Google's Gemi
 
 ### 1. Install Dependencies
 ```bash
+git clone https://github.com/muhammadibrahim313/Nano-Banana-Product-Marketing.git
+cd Nano-Banana-Product-Marketing
 pip install -r requirements.txt
 ```
 
@@ -41,7 +53,7 @@ Create a `.env` file in the project root:
 GEMINI_API_KEY=your_api_key_here
 ```
 
-Get your API key from: https://makersuite.google.com/app/apikey
+Get a free API key from [Google AI Studio](https://aistudio.google.com/apikey). The `.env` file is in `.gitignore`, so your key stays on your machine.
 
 ### 3. Project Structure
 ```
@@ -131,23 +143,7 @@ Add new presets in `gemini_handler.py` `style_descriptions` dictionary.
 2. Ensure all dependencies in requirements.txt
 3. Use relative paths for file operations
 
-## 📈 Improvements Made
-
-### From Original Version:
-✅ Better UI/UX with hero section and clear flow
-✅ Brand text visibility enforcement
-✅ Resolution badges for each asset type
-✅ Interactive chat interface replacing basic edit tab
-✅ Image gallery with save functionality
-✅ Download buttons integrated in generation view
-✅ Modular code structure (4 files vs 1)
-✅ Sample images for quick start
-✅ Professional styling with gradients and cards
-✅ Comprehensive error handling
-✅ Session state management
-
 ## 🚀 Future Enhancements
-- Video demo integration
 - Batch processing
 - Template library
 - Export to social media APIs
