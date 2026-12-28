@@ -1,5 +1,5 @@
 streamlit
 Pillow
 python-dotenv
-google-genai
+google-genai>=1.0
 
