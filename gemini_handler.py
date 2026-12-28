@@ -12,8 +12,8 @@ class GeminiHandler:
     
     def __init__(self, api_key: str):
         self.client = genai.Client(api_key=api_key)
-        self.image_model = "gemini-2.5-flash-image-preview"  # Nano Banana
-        self.text_model = "gemini-2.5-flash"
+        self.image_model = "gemini-3.1-flash-lite-image"  # Nano Banana
+        self.text_model = "gemini-flash-latest"
         self.chat_session = None
     
     def generate_asset(
