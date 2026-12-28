@@ -265,12 +265,8 @@ if not API_KEY:
     except:
         pass
 
-if not API_KEY:
-    st.error("⚠️ Missing GEMINI_API_KEY in .env file or Streamlit secrets.")
-    st.info("Get your API key from: https://makersuite.google.com/app/apikey")
-    st.stop()
-
-gemini = GeminiHandler(API_KEY)
+# Without a key the studio still opens; only new pictures are missing
+gemini = GeminiHandler(API_KEY or "missing")
 
 # ---------- Main App ----------
 def main():

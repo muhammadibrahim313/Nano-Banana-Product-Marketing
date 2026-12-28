@@ -216,12 +216,14 @@ def render_asset_generation(gemini_handler):
                                 style_preset=style_preset
                             )
                             results.append(result)
-                        except Exception as e:
-                            st.error(f"Failed to generate {asset_type}: {str(e)}")
+                        except Exception:
+                            st.info("The AI is not available right now. Everything else in this app still works.")
+                            break
                     
                     # Store results
                     st.session_state['generated_assets'] = results
-                    st.success(f"✅ Generated {len(results)} assets successfully!")
+                    if results:
+                        st.success(f"✅ Generated {len(results)} assets successfully!")
     
     # Display generated assets
     if 'generated_assets' in st.session_state and st.session_state['generated_assets']:
@@ -397,9 +399,8 @@ def render_chat_interface(gemini_handler):
                             # Clear the input
                             st.session_state['chat_input'] = ""
                             st.rerun()
-                    except Exception as e:
-                        st.error(f"Error processing request: {str(e)}")
-                        st.info("Please try selecting the image again from the gallery.")
+                    except Exception:
+                        st.info("The AI is not available right now. Everything else in this app still works.")
             elif not user_input:
                 st.warning("Please enter a request")
             else:
