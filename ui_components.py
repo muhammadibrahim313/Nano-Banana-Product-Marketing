@@ -222,6 +222,8 @@ def render_asset_generation(gemini_handler):
                     
                     # Store results
                     st.session_state['generated_assets'] = results
+                    if any(r.get('simple') for r in results):
+                        st.info("The picture AI is not available right now, so these are simple designs made from your photo.")
                     if results:
                         st.success(f"✅ Generated {len(results)} assets successfully!")
     

@@ -6,6 +6,7 @@ import base64
 import textwrap
 from google import genai
 from google.genai import types
+from simple_design import simple_design
 
 class GeminiHandler:
     """Handler for all Gemini API interactions"""
@@ -15,6 +16,7 @@ class GeminiHandler:
         self.image_model = "gemini-3.1-flash-lite-image"  # Nano Banana
         self.text_model = "gemini-flash-latest"
         self.chat_session = None
+        self.ai_ready = True
     
     def generate_asset(
         self,
@@ -50,16 +52,27 @@ class GeminiHandler:
         if product_img:
             contents.append(product_img)
         
-        response = self.client.models.generate_content(
-            model=self.image_model,
-            contents=contents,
-            config=types.GenerateContentConfig(
-                response_modalities=['Image']
-            )
-        )
-        
-        # Extract generated image
-        generated_image = self._extract_image_from_response(response)
+        generated_image = None
+        if self.ai_ready:
+            try:
+                response = self.client.models.generate_content(
+                    model=self.image_model,
+                    contents=contents,
+                    config=types.GenerateContentConfig(
+                        response_modalities=['Image']
+                    )
+                )
+                generated_image = self._extract_image_from_response(response)
+            except Exception:
+                self.ai_ready = False  # no key or no free quota: don't ask again for the other pictures
+
+        if generated_image is None:
+            return {
+                'type': asset_type,
+                'image': simple_design(asset_type, brand_config, product_img, style_preset),
+                'id': self._generate_id(),
+                'simple': True
+            }
         
         # Apply testimonial overlay if needed
         if asset_type == "Testimonial Graphic" and generated_image:

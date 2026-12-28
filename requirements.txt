@@ -1,5 +1,5 @@
 streamlit>=1.40
-Pillow
+Pillow>=10.1
 python-dotenv
 google-genai>=1.0
 
